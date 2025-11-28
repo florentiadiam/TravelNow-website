@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelNow – Book a Trip</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#destinations">Destinations</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="book-trip.html">Book a Trip</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Κενό για να μην καλύπτει το fixed navbar -->
+    <div style="height:70px;"></div>
+
+    <section id="book-trip" class="resume-section">
+        <h2>Book Your Next Trip</h2>
+
+        <div class="card">
+            <p>
+                Fill in the form below and a TravelNow consultant will contact you with a personalized travel proposal.
+            </p>
+
+            <form id="bookingForm" name="bookingForm" method="POST" action="process_form.php">
+                <!-- Προσωπικά στοιχεία -->
+                <div class="input-wrapper">
+                    <input type="text" name="first_name" class="form-input" placeholder="First Name" required>
+                    <input type="text" name="last_name" class="form-input" placeholder="Last Name" required>
+                </div>
+
+                <div class="input-wrapper">
+                    <input type="email" name="email" class="form-input" placeholder="Email Address" required>
+                    <input type="text" name="phone" class="form-input" placeholder="Phone Number" required>
+                </div>
+
+                <!-- Στοιχεία ταξιδιού -->
+                <div class="input-wrapper">
+                    <input type="text" name="destination" class="form-input" placeholder="Preferred Destination (e.g. Santorini, Rome)" required>
+                    <input type="number" name="travelers" class="form-input" placeholder="Number of Travelers" min="1" required>
+                </div>
+
+                <div class="input-wrapper">
+                    <input type="date" name="departure_date" class="form-input" required>
+                    <input type="date" name="return_date" class="form-input" required>
+                </div>
+
+                <div class="input-wrapper">
+                    <input type="number" name="budget" class="form-input" placeholder="Approximate Budget (€)" min="0">
+                </div>
+
+                <textarea name="special_requests" class="form-input" placeholder="Special requests or notes (e.g. children, allergies, honeymoon, business meetings)"></textarea>
+
+                <!-- Όροι Χρήσης -->
+                <div style="margin: 10px 0; text-align:left;">
+                    <label>
+                        <input type="checkbox" name="terms" required>
+                        I accept the <a href="#" target="_blank">Terms &amp; Conditions</a>.
+                    </label>
+                </div>
+
+                <button class="form-btn" type="submit">
+                    <span>Submit Booking Request</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 TravelNow Travel Agency</p>
+        <a href="#">Terms &amp; Conditions</a> |
+        <a href="#">Privacy Policy</a>
+    </footer>
+
+    <!-- Θα το χρησιμοποιήσουμε στο επόμενο βήμα για JS validation -->
+    <script src="formValidation.js"></script>
+</body>
+</html>
